@@ -1,0 +1,43 @@
+{% extends 'calculator/base.html' %}
+
+{% block title %}Calculation History{% endblock %}
+
+{% block content %}
+<h1>Calculation History</h1>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="clear_history" style="background-color: #f44336;" onclick="return confirm('Are you sure you want to clear all history?')">Clear History</button>
+</form>
+
+{% if history %}
+<table>
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Operation</th>
+            <th>Numbers</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for calc in history %}
+        <tr>
+            <td>{{ calc.timestamp|date:"Y-m-d H:i:s" }}</td>
+            <td>{{ calc.operation }}</td>
+            <td>
+                {% if calc.operation == 'sqrt' %}
+                    √{{ calc.num1 }}
+                {% else %}
+                    {{ calc.num1 }} {{ calc.operation }} {{ calc.num2 }}
+                {% endif %}
+            </td>
+            <td>{{ calc.result }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No calculations yet.</p>
+{% endif %}
+{% endblock %}

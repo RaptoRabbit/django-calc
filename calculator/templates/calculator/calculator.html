@@ -1,0 +1,54 @@
+{% extends 'calculator/base.html' %}
+
+{% block title %}Calculator{% endblock %}
+
+{% block content %}
+<h1>Calculator</h1>
+<form method="post">
+    {% csrf_token %}
+    <div>
+        <label for="num1">First Number:</label>
+        <input type="number" step="any" id="num1" name="num1" required>
+    </div>
+    <div>
+        <label for="operation">Operation:</label>
+        <select id="operation" name="operation" required>
+            <option value="+">Addition (+)</option>
+            <option value="-">Subtraction (-)</option>
+            <option value="*">Multiplication (*)</option>
+            <option value="/">Division (/)</option>
+            <option value="**">Power (**)</option>
+            <option value="sqrt">Square Root (√)</option>
+        </select>
+    </div>
+    <div id="num2-container">
+        <label for="num2">Second Number:</label>
+        <input type="number" step="any" id="num2" name="num2" required>
+    </div>
+    <button type="submit">Calculate</button>
+</form>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+{% if result is not none %}
+    <div class="result">Result: {{ result }}</div>
+{% endif %}
+
+<script>
+document.getElementById('operation').addEventListener('change', function() {
+    var operation = this.value;
+    var num2Container = document.getElementById('num2-container');
+    var num2Input = document.getElementById('num2');
+    
+    if (operation === 'sqrt') {
+        num2Container.style.display = 'none';
+        num2Input.required = false;
+    } else {
+        num2Container.style.display = 'block';
+        num2Input.required = true;
+    }
+});
+</script>
+{% endblock %}
